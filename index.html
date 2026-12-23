@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Kanban Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>📋 TaskFlow</h1>
+        <p>Manage your tasks. Track your progress.</p>
+    </header>
+
+    <main class="container">
+
+        <section class="add-task">
+            <h2>Add New Task</h2>
+
+            <form>
+                <input type="text" placeholder="Enter task title">
+
+                <select>
+                    <option value="low">Low Priority</option>
+                    <option value="medium">Medium Priority</option>
+                    <option value="high">High Priority</option>
+                </select>
+
+                <button type="button">+ Add Task</button>
+            </form>
+        </section>
+
+        <section class="board">
+
+            <!-- To Do Column -->
+            <div class="column">
+                <h2>📝 To Do <span>(2)</span></h2>
+
+                <div class="task-card">
+                    <h3>Learn HTML Basics</h3>
+                    <span class="priority priority-high">High</span>
+                    <p>Due: 25 Dec 2026</p>
+                </div>
+
+                <div class="task-card">
+                    <h3>Practice CSS</h3>
+                    <span class="priority priority-medium">Medium</span>
+                    <p>Due: 27 Dec 2026</p>
+                </div>
+            </div>
+
+            <!-- In Progress Column -->
+            <div class="column">
+                <h2>⚡ In Progress <span>(2)</span></h2>
+
+                <div class="task-card">
+                    <h3>Build Portfolio Website</h3>
+                    <span class="priority priority-high">High</span>
+                    <p>Due: 28 Dec 2026</p>
+                </div>
+
+                <div class="task-card">
+                    <h3>Learn Git & GitHub</h3>
+                    <span class="priority priority-low">Low</span>
+                    <p>Due: 30 Dec 2026</p>
+                </div>
+            </div>
+
+            <!-- Done Column -->
+            <div class="column">
+                <h2>✅ Done <span>(2)</span></h2>
+
+                <div class="task-card">
+                    <h3>Create Project Folder</h3>
+                    <span class="priority priority-low">Low</span>
+                    <p>Due: 20 Dec 2026</p>
+                </div>
+
+                <div class="task-card">
+                    <h3>Install VS Code</h3>
+                    <span class="priority priority-medium">Medium</span>
+                    <p>Due: 21 Dec 2026</p>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 TaskFlow | Built with HTML & CSS</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
