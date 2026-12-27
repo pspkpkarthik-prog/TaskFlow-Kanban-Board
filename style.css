@@ -54,15 +54,20 @@ input, select {
     border: 1px solid #ccc;
     border-radius: 6px;
     flex: 1;
+    min-width: 0;
 }
 
 button {
     background: #5658d6;
     color: white;
     border: none;
-    padding: 12px 20px;
+    padding: 10px 15px;
     border-radius: 6px;
     cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
 }
 
 /* Kanban board */
@@ -89,6 +94,10 @@ button {
     font-size: 15px;
 }
 
+.task-list {
+    min-height: 250px;
+}
+
 /* Task cards */
 .task-card {
     background: white;
@@ -98,13 +107,10 @@ button {
     box-shadow: 0 2px 6px #ddd;
 }
 
-.task-title {
-    font-size: 17px;
-}
-
 .task-card h3 {
     margin-bottom: 12px;
     font-size: 16px;
+    overflow-wrap: anywhere;
 }
 
 .task-card p {
@@ -137,6 +143,35 @@ button {
     color: #16834b;
 }
 
+/* Card action buttons */
+.task-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.task-actions button {
+    font-size: 12px;
+    padding: 8px 10px;
+}
+
+.move-btn {
+    background: #5658d6;
+}
+
+.delete-btn {
+    background: #dc3545;
+}
+
+/* Empty column message */
+.empty-message {
+    color: #888;
+    text-align: center;
+    padding: 20px 5px;
+    font-size: 14px;
+}
+
 /* Footer */
 footer {
     text-align: center;
@@ -152,5 +187,9 @@ footer {
 
     form {
         flex-direction: column;
+    }
+
+    .container {
+        width: 95%;
     }
 }
