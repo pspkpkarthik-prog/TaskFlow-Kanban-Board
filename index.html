@@ -1,65 +1,209 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskFlow - Kanban Board</title>
+    <meta name="theme-color" content="#171735">
+
+    <title>TaskFlow | Smart Workspace</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
+
 <body>
 
+    <div class="background-glow"></div>
+
     <header class="header">
-        <h1>📋 TaskFlow</h1>
-        <p>Manage your tasks. Track your progress.</p>
+        <div class="brand">
+            <div class="logo">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <div>
+                <h1>TaskFlow<span>.</span></h1>
+                <p>SMART WORKSPACE</p>
+            </div>
+        </div>
+
+        <div class="header-info">
+            <span><i class="fa-solid fa-bolt"></i> Productivity Hub</span>
+            <span class="live-status">
+                <i class="fa-solid fa-circle"></i> Live Workspace
+            </span>
+        </div>
     </header>
+
+    <div class="marquee">
+        <div class="marquee-content">
+            <span><i class="fa-solid fa-bolt"></i> Work Smarter</span>
+            <span><i class="fa-solid fa-star"></i> Stay Organized</span>
+            <span><i class="fa-solid fa-rocket"></i> Boost Productivity</span>
+            <span><i class="fa-solid fa-check-double"></i> Complete Your Goals</span>
+            <span><i class="fa-solid fa-lightbulb"></i> Think Better</span>
+
+            <span><i class="fa-solid fa-bolt"></i> Work Smarter</span>
+            <span><i class="fa-solid fa-star"></i> Stay Organized</span>
+            <span><i class="fa-solid fa-rocket"></i> Boost Productivity</span>
+            <span><i class="fa-solid fa-check-double"></i> Complete Your Goals</span>
+            <span><i class="fa-solid fa-lightbulb"></i> Think Better</span>
+        </div>
+    </div>
 
     <main class="container">
 
+        <section class="welcome">
+            <div class="welcome-content">
+                <span class="welcome-label">
+                    <i class="fa-solid fa-chart-line"></i>
+                    YOUR PRODUCTIVITY DASHBOARD
+                </span>
+
+                <h2>Welcome to TaskFlow <span>👋</span></h2>
+
+                <p>Plan better. Work smarter. Achieve more.</p>
+
+                <div class="welcome-tags">
+                    <span><i class="fa-solid fa-check"></i> Stay Focused</span>
+                    <span><i class="fa-solid fa-clock"></i> Save Time</span>
+                    <span><i class="fa-solid fa-trophy"></i> Reach Goals</span>
+                </div>
+            </div>
+
+            <div class="welcome-icon">
+                <i class="fa-solid fa-chart-pie"></i>
+            </div>
+        </section>
+
         <section class="add-task">
-            <h2>Add New Task</h2>
+
+            <div class="section-heading">
+                <div class="heading-icon">
+                    <i class="fa-solid fa-plus"></i>
+                </div>
+
+                <div>
+                    <h2>Create New Task</h2>
+                    <p>Add your next goal to the workspace.</p>
+                </div>
+            </div>
 
             <form id="taskForm">
-                <input
-                    type="text"
-                    id="taskTitle"
-                    placeholder="Enter task title"
-                    required
-                >
 
-                <select id="taskPriority">
-                    <option value="low">Low Priority</option>
-                    <option value="medium">Medium Priority</option>
-                    <option value="high">High Priority</option>
-                </select>
+                <div class="input-group">
+                    <i class="fa-solid fa-pen"></i>
+                    <input
+                        type="text"
+                        id="taskTitle"
+                        placeholder="What needs to be done?"
+                        maxlength="150"
+                        required
+                    >
+                </div>
 
-                <button type="submit">+ Add Task</button>
+                <div class="select-group">
+                    <i class="fa-solid fa-flag"></i>
+                    <select id="taskPriority">
+                        <option value="low">Low Priority</option>
+                        <option value="medium" selected>Medium Priority</option>
+                        <option value="high">High Priority</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="add-btn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Task
+                </button>
+
             </form>
         </section>
 
         <section class="board" id="board">
 
-            <div class="column" data-status="todo">
-                <h2>📝 To Do <span id="todoCount">(0)</span></h2>
+            <div class="column todo-column" data-status="todo">
+
+                <div class="column-heading">
+                    <div class="column-title">
+                        <span class="column-icon todo-icon">
+                            <i class="fa-solid fa-clipboard-list"></i>
+                        </span>
+                        <h2>To Do</h2>
+                    </div>
+                    <span class="count" id="todoCount">0</span>
+                </div>
+
+                <p class="column-description">Tasks waiting to get started</p>
+
                 <div class="task-list" id="todoList"></div>
+
             </div>
 
-            <div class="column" data-status="doing">
-                <h2>⚡ In Progress <span id="doingCount">(0)</span></h2>
+            <div class="column doing-column" data-status="doing">
+
+                <div class="column-heading">
+                    <div class="column-title">
+                        <span class="column-icon doing-icon">
+                            <i class="fa-solid fa-spinner"></i>
+                        </span>
+                        <h2>In Progress</h2>
+                    </div>
+                    <span class="count" id="doingCount">0</span>
+                </div>
+
+                <p class="column-description">Currently working on these tasks</p>
+
                 <div class="task-list" id="doingList"></div>
+
             </div>
 
-            <div class="column" data-status="done">
-                <h2>✅ Done <span id="doneCount">(0)</span></h2>
+            <div class="column done-column" data-status="done">
+
+                <div class="column-heading">
+                    <div class="column-title">
+                        <span class="column-icon done-icon">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </span>
+                        <h2>Completed</h2>
+                    </div>
+                    <span class="count" id="doneCount">0</span>
+                </div>
+
+                <p class="column-description">Successfully completed tasks</p>
+
                 <div class="task-list" id="doneList"></div>
+
             </div>
 
         </section>
+
+        <section class="bottom-banner">
+            <div class="banner-icon">
+                <i class="fa-solid fa-lightbulb"></i>
+            </div>
+
+            <div>
+                <h3>Stay focused. Keep moving forward!</h3>
+                <p>Every completed task brings you closer to your goal.</p>
+            </div>
+
+            <i class="fa-solid fa-arrow-trend-up banner-arrow"></i>
+        </section>
+
     </main>
 
     <footer>
-        <p>© 2026 TaskFlow | Built with HTML, CSS & JavaScript</p>
+        <p>
+            <i class="fa-solid fa-layer-group"></i>
+            TaskFlow © 2026 | Designed with HTML, CSS & JavaScript
+        </p>
+        <p>BUILD YOUR GOALS. TRACK YOUR SUCCESS.</p>
     </footer>
 
     <script src="script.js"></script>
+
 </body>
 </html>
